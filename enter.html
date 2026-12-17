@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KeyHub — Вход</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-inner">
+            <a href="index.html" class="logo-link">
+                <div class="logo-icon-container"><img src="assets/icons/game.svg" alt="KeyHub" class="logo-paw-icon"></div>
+                <span class="logo-text">KeyHub</span>
+            </a>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Магазин</a>
+                <a href="#" class="nav-link">Категории</a>
+                <a href="#" class="nav-link">Скидки</a>
+                <a href="#" class="nav-link">О нас</a>
+            </nav>
+            <div class="nav-icons">
+                <a href="enter.html" class="icon-btn" aria-label="Аккаунт"><img src="assets/icons/account.svg" alt="Аккаунт" class="icon-svg"></a>
+                <button class="icon-btn" aria-label="Поиск"><img src="assets/icons/search.svg" alt="Поиск" class="icon-svg"></button>
+                <a href="cart.html" class="icon-btn cart-btn-wrapper" aria-label="Корзина">
+                    <img src="assets/icons/basket.svg" alt="Корзина" class="icon-svg">
+                    <span id="cartBadge" class="cart-badge" style="display: none;">0</span>
+                </a>
+                <button class="icon-btn burger-btn" aria-label="Меню">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                        <line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+    
+    <div class="mobile-nav" id="mobileNav">
+        <nav class="mobile-nav-links">
+            <a href="index.html">Магазин</a><a href="#">Категории</a><a href="#">Скидки</a><a href="#">О нас</a>
+        </nav>
+    </div>
+
+    <main class="auth-page">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <h1 class="auth-title">С возвращением</h1>
+                    <p class="auth-subtitle">Войдите в свой аккаунт KeyHub</p>
+                </div>
+                <form class="auth-form" id="loginForm">
+                    <div class="form-group">
+                        <label class="form-label">Имя пользователя или почта</label>
+                        <input type="text" class="form-input" placeholder="Введите имя или почту" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Пароль</label>
+                        <input type="password" class="form-input" placeholder="Введите пароль" required>
+                    </div>
+                    <button type="submit" class="auth-btn">Войти</button>
+                </form>
+                <p class="auth-footer">
+                    Нет аккаунта? <a href="register.html" class="auth-link">Создать</a>
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-top">
+            <div class="footer-col">
+                <a href="index.html" class="footer-logo"><div class="footer-logo-icon"><img src="assets/icons/game.svg" alt="KeyHub" class="footer-paw-icon"></div><span class="footer-logo-text">KeyHub</span></a>
+                <p class="footer-desc">Ваш надёжный источник игровых ключей.</p>
+            </div>
+            <div class="footer-col">
+                <h3 class="footer-heading">Быстрые ссылки</h3>
+                <ul class="footer-list"><li><a href="index.html">Все игры</a></li><li><a href="#">Новинки</a></li><li><a href="#">Хиты продаж</a></li><li><a href="#">Распродажа</a></li></ul>
+            </div>
+            <div class="footer-col">
+                <h3 class="footer-heading">Поддержка</h3>
+                <ul class="footer-list"><li><a href="#">Связаться с нами</a></li><li><a href="#">Часто задаваемые вопросы</a></li><li><a href="#">Политика возврата</a></li><li><a href="#">Помощь</a></li></ul>
+            </div>
+            <div class="footer-col">
+                <h3 class="footer-heading">Рассылка</h3>
+                <p class="footer-desc">Подпишитесь на эксклюзивные предложения.</p>
+                <div class="footer-form"><input type="email" class="footer-input" placeholder="Ваша почта"><button class="footer-btn" aria-label="Подписаться"><img src="assets/icons/mail.svg" alt="Подписаться" class="footer-mail-icon"></button></div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p class="copyright">© 2026 KeyHub. Все права защищены.</p>
+            <div class="socials">
+                <a href="#" class="social-link"><img src="assets/icons/facebook.svg" alt="Facebook" class="social-svg-fb"></a>
+                <a href="#" class="social-link"><img src="assets/icons/twitter.svg" alt="Twitter" class="social-svg-tw"></a>
+                <a href="#" class="social-link"><img src="assets/icons/instagram.svg" alt="Instagram" class="social-svg-ig"></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/mobile-nav.js"></script>
+</body>
+</html>
