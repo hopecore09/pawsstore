@@ -26,7 +26,9 @@ async function seedProducts() {
   let created = 0;
   let updated = 0;
 
-  for (const product of products) {
+  const origin = process.env.MEDIA_ORIGIN || process.env.RENDER_EXTERNAL_URL || 'http://localhost:3000';
+  for (const entry of products) {
+    const product = { ...entry, images: entry.images.map((image) => new URL(image, origin).href) };
     const existing = await prisma.product.findFirst({ where: { title: product.title } });
     if (existing) {
       await prisma.product.update({ where: { id: existing.id }, data: { ...product, deleted_at: null } });

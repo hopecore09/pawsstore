@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 
 const DATA_FILE = path.join(__dirname, '..', 'prisma', 'data', 'products.json');
-const FOLDER = 'keyhub/products';
+const FOLDER = 'pawsstore/products';
 
 function parseCloudinaryUrl(value) {
   const match = /^cloudinary:\/\/(\d+):([^@]+)@([\w-]+)$/.exec((value || '').trim());
@@ -12,7 +12,7 @@ function parseCloudinaryUrl(value) {
 }
 
 const slugify = (text) =>
-  text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'game';
+  text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'product';
 
 async function upload({ apiKey, apiSecret, cloudName }, fileUrl, publicId) {
   const params = { overwrite: 'true', public_id: publicId, timestamp: Math.floor(Date.now() / 1000) };
@@ -20,7 +20,12 @@ async function upload({ apiKey, apiSecret, cloudName }, fileUrl, publicId) {
   const signature = crypto.createHash('sha1').update(toSign + apiSecret).digest('hex');
 
   const form = new FormData();
-  form.append('file', fileUrl);
+  if (/^\/media\/[a-z0-9-]+\.jpg$/.test(fileUrl)) {
+    const bytes = fs.readFileSync(path.join(path.dirname(DATA_FILE), fileUrl));
+    form.append('file', new Blob([bytes], { type: 'image/jpeg' }), path.basename(fileUrl));
+  } else {
+    form.append('file', fileUrl);
+  }
   form.append('api_key', apiKey);
   form.append('signature', signature);
   for (const [k, v] of Object.entries(params)) form.append(k, String(v));

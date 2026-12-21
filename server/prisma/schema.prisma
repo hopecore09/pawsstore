@@ -32,7 +32,7 @@ model Product {
   rating         Decimal   @default(0) @db.Decimal(2, 1)
   images         Json
   category       String?   @db.VarChar(100)
-  platform       String?   @db.VarChar(50)
+  pet_type       String?   @map("platform")   @db.VarChar(50)
   stock_quantity Int       @default(0)
   created_at     DateTime  @default(now())
   deleted_at     DateTime?

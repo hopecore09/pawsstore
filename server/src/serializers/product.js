@@ -7,7 +7,7 @@ function toPublicProduct(product) {
     rating: Number(product.rating),
     images: product.images,
     category: product.category,
-    platform: product.platform,
+    pet_type: product.pet_type,
     stock_quantity: product.stock_quantity,
     created_at: product.created_at,
   };

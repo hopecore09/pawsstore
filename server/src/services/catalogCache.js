@@ -2,7 +2,7 @@ const crypto = require('crypto');
 const cache = require('../lib/cache');
 const config = require('../config');
 
-const VERSION_KEY = 'products:version';
+const VERSION_KEY = 'pawsstore:products:version';
 const randomInitialVersion = () => crypto.randomInt(1, 1_000_000_000);
 
 function canonicalQueryString(query) {
@@ -20,7 +20,7 @@ async function readCatalogPage(query) {
   }
 
   const hash = crypto.createHash('sha1').update(canonicalQueryString(query)).digest('hex');
-  const key = `products:v${version}:${hash}`;
+  const key = `pawsstore:products:v${version}:${hash}`;
   return { key, body: await cache.get(key) };
 }
 

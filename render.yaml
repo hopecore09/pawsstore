@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: keyhub-api
+    name: pawsstore-api
     runtime: docker
     plan: free
     region: frankfurt
@@ -18,7 +18,7 @@ services:
       - key: CORS_ORIGIN
         fromService:
           type: web
-          name: keyhub-web
+          name: pawsstore-web
           property: host
       - key: EMBEDDED_MEMCACHED
         value: "true"
@@ -27,16 +27,16 @@ services:
       - key: CACHE_TTL_SECONDS
         value: "90"
       - key: SEED_ADMIN_EMAIL
-        value: admin@keyhub.local
+        value: admin@pawsstore.local
       - key: SEED_ADMIN_PASSWORD
         generateValue: true
       - key: SEED_CUSTOMER_EMAIL
-        value: customer@keyhub.local
+        value: customer@pawsstore.local
       - key: SEED_CUSTOMER_PASSWORD
         value: Customer12345
 
   - type: web
-    name: keyhub-web
+    name: pawsstore-web
     runtime: static
     branch: main
     buildCommand: >-
@@ -48,5 +48,5 @@ services:
       - key: API_HOST
         fromService:
           type: web
-          name: keyhub-api
+          name: pawsstore-api
           property: host

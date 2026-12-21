@@ -1,3 +1,4 @@
+name: pawsstore
 services:
   app:
     build: .
@@ -6,6 +7,7 @@ services:
       DATABASE_URL: mysql://${MYSQL_USER}:${MYSQL_PASSWORD}@mysql:3306/${MYSQL_DATABASE}
       MEMCACHED_SERVERS: memcached:11211
       PORT: "3000"
+      MEDIA_ORIGIN: ${MEDIA_ORIGIN:-http://localhost:${APP_PORT:-3000}}
     ports:
       - "${APP_PORT:-3000}:3000"
     depends_on:

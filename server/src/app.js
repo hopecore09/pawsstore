@@ -18,6 +18,7 @@ app.use(
   })
 );
 app.use(express.json());
+app.use('/media', express.static(require('node:path').join(__dirname, '../prisma/data/media')));
 
 app.get('/api/health', async (req, res) => {
   try {
@@ -37,7 +38,7 @@ app.use(
   '/api/docs',
   swaggerUi.serve,
   swaggerUi.setup(openapi, {
-    customSiteTitle: 'KeyHub API — документация',
+    customSiteTitle: 'PawsStore API — документация',
     swaggerOptions: { persistAuthorization: true },
   })
 );

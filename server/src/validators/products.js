@@ -84,7 +84,7 @@ const productFields = {
     .min(3, 'at least 3 images are required')
     .max(10, 'at most 10 images are allowed'),
   category: optionalText('category', 100),
-  platform: optionalText('platform', 50),
+  pet_type: optionalText('pet_type', 50),
   stock_quantity: z
     .number('stock_quantity must be a number')
     .int('stock_quantity must be an integer')
