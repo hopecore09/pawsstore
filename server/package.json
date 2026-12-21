@@ -1,7 +1,7 @@
 {
-  "name": "keyhub-api",
+  "name": "pawsstore-api",
   "version": "1.0.0",
-  "description": "KeyHub REST API (Express + Prisma + MySQL)",
+  "description": "PawsStore REST API (Express + Prisma + MySQL)",
   "main": "src/index.js",
   "scripts": {
     "start": "node src/index.js",

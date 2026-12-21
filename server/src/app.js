@@ -14,11 +14,11 @@ const app = express();
 app.use(
   cors({
     origin: config.corsOrigins.length ? config.corsOrigins : true,
-    // Без этого браузерный JS не видит эти заголовки ответа
     exposedHeaders: ['X-Cache', 'Location'],
   })
 );
 app.use(express.json());
+app.use('/media', express.static(require('node:path').join(__dirname, '../prisma/data/media')));
 
 app.get('/api/health', async (req, res) => {
   try {
@@ -33,13 +33,12 @@ app.use('/api/auth', authRouter);
 app.use('/api/products', productsRouter);
 app.use('/api/cart', cartRouter);
 
-// Интерактивная документация (Swagger UI) и сама спецификация OpenAPI в JSON
 app.get('/api/docs.json', (req, res) => res.json(openapi));
 app.use(
   '/api/docs',
   swaggerUi.serve,
   swaggerUi.setup(openapi, {
-    customSiteTitle: 'KeyHub API — документация',
+    customSiteTitle: 'PawsStore API — документация',
     swaggerOptions: { persistAuthorization: true },
   })
 );

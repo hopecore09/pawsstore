@@ -1,12 +1,9 @@
-// Переносит картинки товаров из prisma/data/products.json в Cloudinary и заменяет ссылки в этом файле.
-// Запуск: node scripts/upload-images-to-cloudinary.js   (нужна переменная CLOUDINARY_URL=cloudinary://key:secret@cloud)
-// Повторный запуск безопасен: картинки, которые уже в Cloudinary, пропускаются
 const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 
 const DATA_FILE = path.join(__dirname, '..', 'prisma', 'data', 'products.json');
-const FOLDER = 'keyhub/products';
+const FOLDER = 'pawsstore/products';
 
 function parseCloudinaryUrl(value) {
   const match = /^cloudinary:\/\/(\d+):([^@]+)@([\w-]+)$/.exec((value || '').trim());
@@ -15,16 +12,20 @@ function parseCloudinaryUrl(value) {
 }
 
 const slugify = (text) =>
-  text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'game';
+  text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'product';
 
-// Подписанная загрузка: Cloudinary сам скачивает картинку по ссылке (file = URL)
 async function upload({ apiKey, apiSecret, cloudName }, fileUrl, publicId) {
   const params = { overwrite: 'true', public_id: publicId, timestamp: Math.floor(Date.now() / 1000) };
   const toSign = Object.keys(params).sort().map((k) => `${k}=${params[k]}`).join('&');
   const signature = crypto.createHash('sha1').update(toSign + apiSecret).digest('hex');
 
   const form = new FormData();
-  form.append('file', fileUrl);
+  if (/^\/media\/[a-z0-9-]+\.jpg$/.test(fileUrl)) {
+    const bytes = fs.readFileSync(path.join(path.dirname(DATA_FILE), fileUrl));
+    form.append('file', new Blob([bytes], { type: 'image/jpeg' }), path.basename(fileUrl));
+  } else {
+    form.append('file', fileUrl);
+  }
   form.append('api_key', apiKey);
   form.append('signature', signature);
   for (const [k, v] of Object.entries(params)) form.append(k, String(v));
@@ -49,7 +50,6 @@ async function main() {
         skipped++;
         continue;
       }
-      // До 3 попыток: внешний сайт с картинками иногда отвечает с задержкой
       for (let attempt = 1; ; attempt++) {
         try {
           product.images[i] = await upload(credentials, url, `${FOLDER}/${slug}-${i + 1}`);
@@ -62,7 +62,6 @@ async function main() {
         }
       }
     }
-    // Сохраняем после каждого товара: если что-то упадёт, уже загруженное не потеряется
     fs.writeFileSync(DATA_FILE, `${JSON.stringify(products, null, 2)}\n`);
   }
 

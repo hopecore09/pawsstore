@@ -1,6 +1,3 @@
-// ========== CATALOG (GET /api/products) ==========
-// Поиск, фильтры, сортировка и пагинация выполняются на сервере (в БД);
-// страница только передаёт параметры и показывает результат
 const PAGE_SIZE = 12;
 
 const catalogState = {
@@ -13,12 +10,9 @@ const catalogState = {
     order: 'asc',
 };
 
-let products = []; // товары текущей страницы
+let products = [];
 let latestRequest = 0;
 
-// ========== URL <-> STATE ==========
-// Параметры каталога дублируются в адресной строке: страницу можно обновить
-// или отправить ссылку, и фильтры сохранятся
 function readStateFromUrl() {
     const params = new URLSearchParams(window.location.search);
     const number = (name) => {
@@ -26,6 +20,7 @@ function readStateFromUrl() {
         return value === null || value === '' || Number.isNaN(Number(value)) ? undefined : Number(value);
     };
 
+    catalogState.category = params.get('category') || '';
     catalogState.page = Math.max(1, number('page') || 1);
     catalogState.search = params.get('search') || '';
     catalogState.min_price = number('min_price');
@@ -56,18 +51,15 @@ function writeStateToUrl() {
     window.history.replaceState(null, '', query ? `?${query}` : window.location.pathname);
 }
 
-// changes — новые значения параметров; любой фильтр, кроме смены страницы, возвращает на 1-ю страницу
 function updateCatalog(changes) {
     Object.assign(catalogState, { page: 1 }, changes);
     loadProducts();
 }
 
-// ========== LOAD ==========
 async function loadProducts() {
     const grid = document.getElementById('productGrid');
     if (!grid) return;
 
-    // Если пользователь быстро меняет фильтры, ответы могут прийти не по порядку — показываем только последний
     const requestId = ++latestRequest;
     grid.classList.add('is-loading');
 
@@ -83,7 +75,7 @@ async function loadProducts() {
     } catch (err) {
         if (requestId !== latestRequest) return;
         products = [];
-        grid.innerHTML = `<p class="catalog-message">Could not load games: ${escapeHtml(err.userMessage)}</p>`;
+        grid.innerHTML = `<p class="catalog-message">Could not load products: ${escapeHtml(err.userMessage)}</p>`;
         renderPagination(null);
         updateProductCount(null);
     } finally {
@@ -91,7 +83,6 @@ async function loadProducts() {
     }
 }
 
-// ========== RENDER STARS ==========
 function renderStars(rating) {
     let starsHTML = '';
     for (let i = 1; i <= 5; i++) {
@@ -132,19 +123,18 @@ function renderStars(rating) {
     return starsHTML;
 }
 
-// ========== RENDER PRODUCTS ==========
 function renderProducts() {
     const grid = document.getElementById('productGrid');
     if (!grid) return;
 
     if (products.length === 0) {
-        grid.innerHTML = '<p class="catalog-message">No games found. Try changing the search or filters.</p>';
+        grid.innerHTML = '<p class="catalog-message">No products found. Try changing the search or filters.</p>';
         return;
     }
 
     grid.innerHTML = products.map((product) => {
         const name = escapeHtml(product.title);
-        const image = escapeHtml(product.images[0] || 'https://placehold.co/300x370/1E293B/F59E0B?text=Game');
+        const image = escapeHtml(product.images[0] || 'https://placehold.co/300x370/1E293B/F59E0B?text=Product');
         return `
         <a href="product.html?id=${product.id}" class="product-card">
 
@@ -186,7 +176,6 @@ function renderProducts() {
     }).join('');
 }
 
-// ========== PAGINATION ==========
 function renderPagination(meta) {
     const nav = document.getElementById('pagination');
     if (!nav) return;
@@ -199,7 +188,6 @@ function renderPagination(meta) {
     const current = meta.current_page;
     const total = meta.total_pages;
 
-    // Номера рядом с текущей страницей, первая и последняя; остальное — многоточием
     const pages = [];
     for (let i = 1; i <= total; i++) {
         if (i === 1 || i === total || Math.abs(i - current) <= 1) pages.push(i);
@@ -216,22 +204,22 @@ function renderPagination(meta) {
     `;
 }
 
-// ========== UPDATE PRODUCT COUNT ==========
 function updateProductCount(total) {
     const countEl = document.querySelector('.product-count');
     if (countEl) {
-        countEl.textContent = total === null ? '' : `${total} ${total === 1 ? 'game' : 'games'}`;
+        countEl.textContent = total === null ? '' : `${total} ${total === 1 ? 'product' : 'products'}`;
     }
 }
 
-// ========== INIT ==========
 document.addEventListener('DOMContentLoaded', () => {
     const grid = document.getElementById('productGrid');
-    if (!grid) return; // products.js подключён на странице без каталога
+    if (!grid) return;
 
     readStateFromUrl();
+    for (const link of document.querySelectorAll('[data-category]')) {
+        if (link.dataset.category === catalogState.category) link.setAttribute('aria-current', 'page');
+    }
 
-    // Кнопка «в корзину» на карточке: карточка — ссылка, поэтому отменяем переход
     grid.addEventListener('click', (e) => {
         const button = e.target.closest('[data-add-to-cart]');
         if (!button) return;
@@ -241,7 +229,6 @@ document.addEventListener('DOMContentLoaded', () => {
         addToCart(id, 1, product ? product.title : 'item');
     });
 
-    // Пагинация
     document.getElementById('pagination')?.addEventListener('click', (e) => {
         const button = e.target.closest('.page-btn');
         if (!button || button.disabled || button.classList.contains('active')) return;
@@ -250,7 +237,6 @@ document.addEventListener('DOMContentLoaded', () => {
         document.querySelector('.top-bar')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
 
-    // Поиск
     const searchForm = document.getElementById('searchForm');
     const searchInput = document.getElementById('searchInput');
     if (searchForm && searchInput) {
@@ -259,7 +245,6 @@ document.addEventListener('DOMContentLoaded', () => {
             e.preventDefault();
             updateCatalog({ search: searchInput.value.trim() });
         });
-        // Крестик в поле поиска (type="search") очищает его — сразу показываем весь каталог
         searchInput.addEventListener('search', () => {
             if (searchInput.value === '' && catalogState.search !== '') updateCatalog({ search: '' });
         });

@@ -1,10 +1,6 @@
-// ========== CART PAGE (GET/PATCH/DELETE /api/cart…, промокод) ==========
-// Суммы, скидка и итог считает сервер; страница их только показывает
 const FREE_SHIPPING_FROM = 50;
 
 document.addEventListener('DOMContentLoaded', () => {
-    // Enter в поле промокода = «Apply». Один обработчик на контейнер: поле пересоздаётся
-    // при перерисовке, а обработчик на самом поле навешивался бы заново каждый раз
     document.querySelector('.promo-input-wrap')?.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' && e.target.classList.contains('promo-input')) applyPromo();
     });
@@ -28,7 +24,6 @@ async function loadCart() {
     }
 }
 
-// Все изменения корзины возвращают корзину целиком — просто перерисовываем
 async function cartRequest(path, options) {
     try {
         const cart = await api(path, { ...options, auth: true });
@@ -51,8 +46,6 @@ const emptyIcon = `
         <path d="M16 10a4 4 0 0 1-8 0"/>
     </svg>`;
 
-// Сообщение («корзина пуста», «войдите») показывается отдельным блоком: позиции и итоги
-// только скрываются, чтобы их можно было снова показать без перезагрузки страницы
 function renderCartMessage(title, text, href, buttonText) {
     const headerBar = document.querySelector('.cart-header-bar');
     if (headerBar) headerBar.style.display = 'none';
@@ -87,7 +80,7 @@ function renderCart(cart) {
     setCartBadge(cart.total_quantity);
 
     if (cart.items.length === 0) {
-        renderCartMessage('Your cart is empty', 'Discover amazing games and add them to your cart!', 'index.html', 'Start Shopping');
+        renderCartMessage('Your cart is empty', 'Find something special for your pet.', 'index.html', 'Start Shopping');
         return;
     }
 
@@ -115,7 +108,7 @@ function renderCart(cart) {
                 <div class="cart-item-info">
                     <a href="product.html?id=${p.id}" class="cart-item-name">${name}</a>
                     <p class="cart-item-category">${item.is_available
-                        ? escapeHtml(p.platform || p.category || 'Games')
+                        ? escapeHtml(p.pet_type || p.category || 'Pet supplies')
                         : '<span class="cart-item-unavailable">No longer available</span>'}</p>
                 </div>
                 <div class="cart-item-qty">
@@ -139,7 +132,6 @@ function renderCart(cart) {
     `;
     }).join('');
 
-    // Итоги — значения из API
     document.getElementById('summarySubtotal').textContent = formatPrice(cart.subtotal);
     const discountRow = document.getElementById('discountRow');
     if (cart.promo) {

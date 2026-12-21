@@ -1,5 +1,3 @@
-// Спецификация OpenAPI 3.0 для Swagger UI (/api/docs) и машиночитаемого /api/docs.json
-
 const ref = (name) => ({ $ref: `#/components/schemas/${name}` });
 const json = (schema, example) => ({ 'application/json': { schema, ...(example && { example }) } });
 const response = (description, schema, example) => ({ description, ...(schema && { content: json(schema, example) }) });
@@ -32,15 +30,15 @@ const cartResponse = (description) => response(description, ref('Cart'));
 module.exports = {
   openapi: '3.0.3',
   info: {
-    title: 'KeyHub API',
+    title: 'PawsStore API',
     version: '1.0.0',
     description: [
-      'REST API интернет-магазина цифровых ключей KeyHub.',
+      'REST API интернет-магазина зоотоваров PawsStore.',
       '',
       '**Стек (вариант 1):** Node.js, Express, MySQL 8, Prisma ORM, Memcached.',
       '',
       '**Авторизация:** получите токен через `POST /api/auth/login`, нажмите **Authorize** и вставьте его.',
-      'Тестовые пользователи (из сида): `admin@keyhub.local` / `Admin12345`, `customer@keyhub.local` / `Customer12345`.',
+      'Тестовые пользователи (из сида): `admin@pawsstore.local` / `Admin12345`, `customer@pawsstore.local` / `Customer12345`.',
       '',
       '**Ошибки** возвращаются в формате `{ "error": "...", "details": [...] }`, где `details` есть у ошибок валидации.',
     ].join('\n'),
@@ -82,7 +80,7 @@ module.exports = {
         type: 'object',
         properties: {
           id: { type: 'integer', example: 2 },
-          email: { type: 'string', format: 'email', example: 'customer@keyhub.local' },
+          email: { type: 'string', format: 'email', example: 'customer@pawsstore.local' },
           role: { type: 'string', enum: ['customer', 'admin'] },
           created_at: { type: 'string', format: 'date-time' },
         },
@@ -91,7 +89,7 @@ module.exports = {
         type: 'object',
         required: ['email', 'password'],
         properties: {
-          email: { type: 'string', format: 'email', example: 'customer@keyhub.local' },
+          email: { type: 'string', format: 'email', example: 'customer@pawsstore.local' },
           password: { type: 'string', minLength: 8, maxLength: 72, example: 'Customer12345' },
         },
       },
@@ -106,8 +104,8 @@ module.exports = {
         type: 'object',
         properties: {
           id: { type: 'integer', example: 1 },
-          title: { type: 'string', example: 'Cyberpunk 2077' },
-          description: { type: 'string', example: 'Cyberpunk 2077 — ролевая игра с открытым миром…' },
+          title: { type: 'string', example: 'Cloud Nap Bed' },
+          description: { type: 'string', example: 'Мягкая лежанка со съёмным чехлом.' },
           price: { type: 'number', example: 29.99 },
           rating: { type: 'number', minimum: 0, maximum: 5, example: 4.5 },
           images: {
@@ -116,8 +114,8 @@ module.exports = {
             items: { type: 'string', format: 'uri' },
             example: ['https://example.com/1.webp', 'https://example.com/2.webp', 'https://example.com/3.webp'],
           },
-          category: { type: 'string', nullable: true, example: 'Экшены' },
-          platform: { type: 'string', nullable: true, example: 'Steam' },
+          category: { type: 'string', nullable: true, example: 'Rest' },
+          pet_type: { type: 'string', nullable: true, example: 'Dog' },
           stock_quantity: { type: 'integer', example: 50 },
           created_at: { type: 'string', format: 'date-time' },
         },
@@ -126,7 +124,7 @@ module.exports = {
         type: 'object',
         description: 'Поля id, created_at и deleted_at задать нельзя — они игнорируются',
         properties: {
-          title: { type: 'string', minLength: 1, maxLength: 255, example: 'New Game' },
+          title: { type: 'string', minLength: 1, maxLength: 255, example: 'New Product' },
           description: { type: 'string', maxLength: 5000, default: '' },
           price: { type: 'number', minimum: 0, description: 'Не больше 2 знаков после запятой', example: 19.99 },
           rating: { type: 'number', minimum: 0, maximum: 5, default: 0, description: 'Не больше 1 знака после запятой' },
@@ -138,7 +136,7 @@ module.exports = {
             example: ['https://example.com/1.webp', 'https://example.com/2.webp', 'https://example.com/3.webp'],
           },
           category: { type: 'string', nullable: true, maxLength: 100, description: 'Пустая строка = null' },
-          platform: { type: 'string', nullable: true, maxLength: 50 },
+          pet_type: { type: 'string', nullable: true, maxLength: 50 },
           stock_quantity: { type: 'integer', minimum: 0, default: 0 },
         },
       },
@@ -149,7 +147,7 @@ module.exports = {
           meta: {
             type: 'object',
             properties: {
-              total_items: { type: 'integer', example: 15 },
+              total_items: { type: 'integer', example: 16 },
               total_pages: { type: 'integer', example: 2 },
               current_page: { type: 'integer', example: 1 },
               limit: { type: 'integer', example: 12 },
@@ -263,7 +261,7 @@ module.exports = {
           {
             name: 'category',
             in: 'query',
-            description: 'Точное совпадение категории (например, RPG) — для блока «похожие товары»',
+            description: 'Точное совпадение категории (например, Rest) — для блока «похожие товары»',
             schema: { type: 'string', maxLength: 100 },
           },
           { name: 'sort_by', in: 'query', schema: { type: 'string', enum: ['price', 'title'] } },

@@ -1,6 +1,3 @@
-// ========== CART (через API /api/cart) ==========
-// Корзина хранится на сервере и привязана к пользователю, поэтому нужна авторизация
-
 function setCartBadge(total) {
     const badge = document.getElementById('cartBadge');
     if (!badge) return;
@@ -49,7 +46,6 @@ async function addToCart(productId, quantity = 1, productName = 'item') {
     }
 }
 
-// ========== TOAST ==========
 function showToast(message, type = 'success') {
     const container = document.getElementById('toastContainer');
     if (!container) return;

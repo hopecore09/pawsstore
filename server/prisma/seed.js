@@ -22,13 +22,13 @@ async function seedUser(rawEmail, password, role) {
   });
 }
 
-// У products нет уникального поля, поэтому сопоставляем по title:
-// повторный запуск сида обновляет товары, а не создаёт дубли
 async function seedProducts() {
   let created = 0;
   let updated = 0;
 
-  for (const product of products) {
+  const origin = process.env.MEDIA_ORIGIN || process.env.RENDER_EXTERNAL_URL || 'http://localhost:3000';
+  for (const entry of products) {
+    const product = { ...entry, images: entry.images.map((image) => new URL(image, origin).href) };
     const existing = await prisma.product.findFirst({ where: { title: product.title } });
     if (existing) {
       await prisma.product.update({ where: { id: existing.id }, data: { ...product, deleted_at: null } });
@@ -42,8 +42,6 @@ async function seedProducts() {
   return { created, updated };
 }
 
-// --if-empty: наполнять только пустую базу. Так делает контейнер при каждом старте:
-// первый запуск получает тестовые данные, а последующие не затирают правки админа
 const ifEmpty = process.argv.includes('--if-empty');
 
 async function main() {
@@ -70,7 +68,6 @@ async function main() {
   const { created, updated } = await seedProducts();
   console.log(`Products: ${created} created, ${updated} updated`);
 
-  // Сид меняет товары в обход API, поэтому кэш каталога сбрасываем сами
   await invalidateCatalog();
 }
 

@@ -1,19 +1,14 @@
-# KeyHub — интернет-магазин цифровых ключей
+# PawsStore — интернет-магазин зоотоваров
 
-Серверная часть и REST API интернет-магазина KeyHub и клиентское приложение (вёрстка прошлого семестра).
+Серверная часть и REST API интернет-магазина PawsStore и клиентское приложение (вёрстка прошлого семестра).
 
 **Вариант 1:** Node.js + Express + MySQL 8 + Prisma ORM + Memcached; облако — TiDB Cloud, Render (Docker), Cloudinary.
 
-## Ссылки
+## Локальные адреса
 
-| Что | Адрес |
-|---|---|
-| Сайт (фронтенд) | https://keyhub-web.onrender.com |
-| API на Render | https://keyhub-api.onrender.com/api · проверка: https://keyhub-api.onrender.com/api/health |
-| Swagger (интерактивная документация) | https://keyhub-api.onrender.com/api/docs · локально: http://localhost:3000/api/docs |
-| Спецификация OpenAPI (JSON) | https://keyhub-api.onrender.com/api/docs.json |
+[Магазин](http://localhost:5500) · [API](http://localhost:3000/api/health) · [Swagger](http://localhost:3000/api/docs) · [OpenAPI](http://localhost:3000/api/docs.json)
 
-> Сервисы на бесплатном плане Render засыпают без запросов: первый запрос после паузы может идти около минуты.
+История унаследована от KeyHub. Имена авторов, коммитеров и даты в этой копии заменены при переносе. Даты не отражают фактическое время разработки.
 
 ## Возможности API
 
@@ -26,13 +21,9 @@
 
 ## Быстрый старт (Docker)
 
-Нужен только [Docker Desktop](https://www.docker.com/products/docker-desktop/).
+Для запуска API нужен [Docker Desktop](https://www.docker.com/products/docker-desktop/).
 
-1. Клонировать репозиторий и перейти в папку бэкенда:
-   ```bash
-   git clone https://github.com/BUCEFAL3564/patstore.git
-   cd patstore/server
-   ```
+1. В корне PawsStore выполнить `cd server`. Compose использует отдельный проект `pawsstore` и собственный том MySQL.
 2. Создать файл с переменными окружения из шаблона и задать в нём пароли и `JWT_SECRET`:
    ```bash
    cp .env.example .env
@@ -41,9 +32,11 @@
    ```bash
    docker compose up --build
    ```
-   При первом запуске контейнер `app` сам применит миграции и наполнит пустую базу тестовыми данными: 15 игр, промокод SAVE10 и два пользователя.
+   При первом запуске контейнер `app` сам применит миграции и наполнит пустую базу тестовыми данными: 16 зоотоваров, промокод SAVE10 и два пользователя.
 4. Открыть http://localhost:3000/api/health — ответ `{"status":"ok","db":"ok"}` значит, что всё работает.
    Документация: http://localhost:3000/api/docs
+
+5. В другом терминале из корня проекта запустите `node preview.js` и откройте http://localhost:5500. Статический сервер отдаёт только страницы магазина и ресурсы.
 
 Остановить: `docker compose down`. Данные БД хранятся в именованном volume `mysql_data` и переживают перезапуск. Удалить их вместе с контейнерами: `docker compose down -v`.
 
@@ -53,14 +46,14 @@
 
 | Роль | Email | Пароль |
 |---|---|---|
-| admin | `admin@keyhub.local` | `Admin12345` |
-| customer | `customer@keyhub.local` | `Customer12345` |
+| admin | `admin@pawsstore.local` | `Admin12345` |
+| customer | `customer@pawsstore.local` | `Customer12345` |
 
-На развёрнутом сайте вход `customer@keyhub.local` / `Customer12345` тот же, а у администратора отдельный надёжный пароль, который в репозиторий не попадает: публичный пароль позволил бы любому удалять товары.
+Для публикации задайте собственные пароли. В Render адреса сервисов назначаются при развёртывании.
 
 ## Локальный запуск без Docker
 
-Нужны Node.js 24 (LTS), MySQL 8 (или MariaDB 10.4+ из XAMPP) и, по желанию, Memcached.
+Нужны Node.js 24 (LTS), MySQL 8 и, по желанию, Memcached.
 
 ```bash
 cd server
@@ -80,25 +73,29 @@ Memcached проще всего запустить в Docker: `docker run -d -p 
 | Переменная | Обязательна | Описание | Пример |
 |---|---|---|---|
 | `PORT` | нет | Порт сервера (по умолчанию 3000) | `3000` |
-| `DATABASE_URL` | да | Строка подключения к MySQL. В Docker Compose собирается автоматически из `MYSQL_*` | `mysql://user:pass@localhost:3306/keyhub` |
+| `DATABASE_URL` | да | Строка подключения к MySQL. В Docker Compose собирается автоматически из `MYSQL_*` | `mysql://user:pass@localhost:3306/pawsstore` |
 | `JWT_SECRET` | да | Секрет подписи токенов — длинная случайная строка. Без него сервер не запустится | — |
 | `JWT_EXPIRES_IN` | нет | Срок жизни токена (по умолчанию `1d`) | `1d` |
-| `CORS_ORIGIN` | нет | Адреса фронтенда через запятую. Пусто — разрешены все (только для разработки) | `https://keyhub.example.com` |
+| `CORS_ORIGIN` | нет | Адреса фронтенда через запятую. Пусто — разрешены все (только для разработки) | `https://pawsstore.example.com` |
 | `MEMCACHED_SERVERS` | нет | Адрес Memcached `host:port`. Пусто — кэш выключен. В Docker Compose задаётся автоматически | `localhost:11211` |
 | `EMBEDDED_MEMCACHED` | нет | `true` — запустить Memcached внутри контейнера API (для хостинга без отдельного сервиса кэша, например Render free) | `true` |
 | `CACHE_TTL_SECONDS` | нет | Время жизни кэша каталога в секундах (по умолчанию 90) | `90` |
 | `PRISMA_LOG` | нет | `query` — печатать SQL-запросы в лог (видно, что фильтры выполняются в БД) | `query` |
-| `SEED_ADMIN_EMAIL` | да* | Email администратора для наполнения БД | `admin@keyhub.local` |
+| `SEED_ADMIN_EMAIL` | да* | Email администратора для наполнения БД | `admin@pawsstore.local` |
 | `SEED_ADMIN_PASSWORD` | да* | Пароль администратора | — |
-| `SEED_CUSTOMER_EMAIL` | да* | Email тестового покупателя | `customer@keyhub.local` |
+| `SEED_CUSTOMER_EMAIL` | да* | Email тестового покупателя | `customer@pawsstore.local` |
 | `SEED_CUSTOMER_PASSWORD` | да* | Пароль тестового покупателя | — |
 | `MYSQL_ROOT_PASSWORD` | для Docker | Пароль root контейнера MySQL | — |
-| `MYSQL_DATABASE` | для Docker | Имя базы в контейнере MySQL | `keyhub` |
-| `MYSQL_USER` | для Docker | Пользователь БД в контейнере MySQL | `keyhub` |
+| `MYSQL_DATABASE` | для Docker | Имя базы в контейнере MySQL | `pawsstore` |
+| `MYSQL_USER` | для Docker | Пользователь БД в контейнере MySQL | `pawsstore` |
 | `MYSQL_PASSWORD` | для Docker | Его пароль (только буквы и цифры: подставляется в `DATABASE_URL`) | — |
 | `APP_PORT` | нет | Порт API на хосте при запуске через Docker Compose | `3000` |
 
 \* нужны для наполнения БД (`npm run db:seed` и первый запуск контейнера).
+
+## Изображения
+
+В комплекте 16 товаров и 48 фотографий с [Pexels](PHOTOS.md). Сид формирует адреса из MEDIA_ORIGIN, RENDER_EXTERNAL_URL или http://localhost:3000. Для Cloudinary задайте CLOUDINARY_URL и запустите из server команду `node scripts/upload-images-to-cloudinary.js` до первого заполнения базы. Для обновления уже загруженных товаров повторите `npm run db:seed` с исходными параметрами пользователей.
 
 ## Деплой
 
@@ -141,8 +138,8 @@ Memcached проще всего запустить в Docker: `docker run -d -p 
 
 ```json
 {
-  "items": [{ "id": 1, "title": "Cyberpunk 2077", "price": 29.99, "rating": 4.5, "images": ["…", "…", "…"] }],
-  "meta": { "total_items": 15, "total_pages": 2, "current_page": 1, "limit": 12 }
+  "items": [{ "id": 1, "title": "Cloud Nap Bed", "price": 29.99, "rating": 4.5, "images": ["…", "…", "…"] }],
+  "meta": { "total_items": 16, "total_pages": 2, "current_page": 1, "limit": 12 }
 }
 ```
 

@@ -1,5 +1,3 @@
-// Prisma отдаёт Decimal-поля объектами, и в JSON они превратились бы в строки ("29.99").
-// По ТЗ price и rating — числа, поэтому приводим явно. deleted_at наружу не отдаём
 function toPublicProduct(product) {
   return {
     id: product.id,
@@ -9,7 +7,7 @@ function toPublicProduct(product) {
     rating: Number(product.rating),
     images: product.images,
     category: product.category,
-    platform: product.platform,
+    pet_type: product.pet_type,
     stock_quantity: product.stock_quantity,
     created_at: product.created_at,
   };

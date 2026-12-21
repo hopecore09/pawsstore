@@ -1,7 +1,6 @@
-/* ========== PAGE WRAPPER ========== */
 .page-wrapper {
     width: 100%;
-    background: #0F172A;
+    background: #FFF9F4;
     display: flex;
     justify-content: center;
 }
@@ -15,7 +14,6 @@
     margin: 0 auto;
 }
 
-/* ========== MAIN CONTENT ========== */
 .main-content {
     flex: 1;
     min-width: 0;
@@ -24,12 +22,11 @@
     gap: 24px;
 }
 
-/* Top bar */
 .top-bar {
     width: 100%;
     height: 70px;
-    background: #1E293B;
-    border: 1px solid #334155;
+    background: #FFFFFF;
+    border: 1px solid #F2E7DF;
     border-radius: 10px;
     padding: 0 16px;
     display: flex;
@@ -41,10 +38,9 @@
     font-weight: 400;
     font-size: 14px;
     line-height: 20px;
-    color: #94A3B8;
+    color: #665F70;
 }
 
-/* Sort */
 .sort-group {
     display: flex;
     align-items: center;
@@ -56,10 +52,9 @@
     font-size: 14px;
     line-height: 20px;
     letter-spacing: -0.15px;
-    color: #94A3B8;
+    color: #665F70;
 }
 
-/* ========== SORT DROPDOWN ========== */
 .sort-dropdown {
     position: relative;
 }
@@ -67,8 +62,8 @@
 .sort-button {
     width: 192px;
     height: 36px;
-    background: #334155;
-    border: 1px solid #475569;
+    background: #F2E7DF;
+    border: 1px solid #E2D6CE;
     border-radius: 8px;
     padding: 0 12px;
     display: flex;
@@ -78,20 +73,20 @@
     font-size: 14px;
     line-height: 20px;
     letter-spacing: -0.15px;
-    color: #F1F5F9;
+    color: #272038;
     cursor: pointer;
     transition: background 0.2s ease;
 }
 
 .sort-button:hover {
-    background: #475569;
+    background: #E2D6CE;
 }
 
 .sort-chevron {
     width: 8px;
     height: 8px;
-    border-right: 2px solid #94A3B8;
-    border-bottom: 2px solid #94A3B8;
+    border-right: 2px solid #665F70;
+    border-bottom: 2px solid #665F70;
     transform: rotate(45deg);
     opacity: 0.7;
 }
@@ -101,10 +96,10 @@
     top: 40px;
     right: 0;
     width: 192px;
-    background: #1E293B;
-    border: 1px solid #334155;
+    background: #FFFFFF;
+    border: 1px solid #F2E7DF;
     border-radius: 8px;
-    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.3);
+    box-shadow: 0px 4px 12px rgba(65, 36, 20, 0.09);
     list-style: none;
     display: none;
     z-index: 10;
@@ -121,18 +116,18 @@
     font-size: 14px;
     line-height: 20px;
     letter-spacing: -0.15px;
-    color: #94A3B8;
+    color: #665F70;
     cursor: pointer;
     transition: background 0.15s ease;
 }
 
 .sort-option:hover {
-    background: #334155;
+    background: #F2E7DF;
 }
 
 .sort-option.active {
-    background: #334155;
-    color: #F1F5F9;
+    background: #F2E7DF;
+    color: #272038;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -142,13 +137,12 @@
     content: '';
     width: 6px;
     height: 10px;
-    border-right: 2px solid #F59E0B;
-    border-bottom: 2px solid #F59E0B;
+    border-right: 2px solid #CC4719;
+    border-bottom: 2px solid #CC4719;
     transform: rotate(45deg);
     margin-left: 8px;
 }
 
-/* ========== PRODUCT GRID ========== */
 .product-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -160,8 +154,8 @@
     width: 100%;
     max-width: 293.33px;
     text-decoration: none;
-    background: #1E293B;
-    border: 1px solid #334155;
+    background: #FFFFFF;
+    border: 1px solid #F2E7DF;
     border-radius: 14px;
     overflow: visible;
     display: flex;
@@ -171,17 +165,16 @@
 }
 
 .product-card:hover {
-    box-shadow: 0px 10px 25px -5px rgba(0, 0, 0, 0.4);
-    border-color: #F59E0B;
+    box-shadow: 0px 10px 25px -5px rgba(65, 36, 20, 0.13);
+    border-color: #CC4719;
 }
 
-/* Картинка */
 .product-image-wrap {
     width: 100%;
     height: 270px;
     position: relative;
     overflow: hidden;
-    background: #334155;
+    background: #F2E7DF;
     border-radius: 14px 14px 0 0;
     z-index: 1;
 }
@@ -197,15 +190,14 @@
     transform: scale(1.05);
 }
 
-/* Цена (бейдж) */
 .product-price-badge {
     position: absolute;
     top: 12px;
     right: 12px;
     min-width: 74.59px;
     height: 36px;
-    background: #F59E0B;
-    color: #0F172A;
+    background: #CC4719;
+    color: #ffffff;
     font-weight: 700;
     font-size: 14px;
     line-height: 20px;
@@ -215,7 +207,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.3);
+    box-shadow: 0px 4px 6px rgba(65, 36, 20, 0.09);
     z-index: 2;
     transition: opacity 0.35s ease;
 }
@@ -224,13 +216,12 @@
     opacity: 0;
 }
 
-/* Инфо */
 .product-info {
     padding: 16px;
     display: flex;
     flex-direction: column;
     gap: 6px;
-    background: #1E293B;
+    background: #FFFFFF;
     z-index: 4;
     position: relative;
 }
@@ -240,7 +231,7 @@
     font-size: 14px;
     line-height: 20px;
     letter-spacing: -0.15px;
-    color: #F1F5F9;
+    color: #272038;
 }
 
 .product-rating-row {
@@ -269,11 +260,10 @@
     font-weight: 400;
     font-size: 12px;
     line-height: 16px;
-    color: #94A3B8;
+    color: #665F70;
     margin-left: 2px;
 }
 
-/* ========== OVERLAY ========== */
 .product-overlay {
     position: absolute;
     bottom: 94px;
@@ -296,14 +286,14 @@
 .product-overlay-inner {
     width: 100%;
     height: 156px;
-    background: rgba(30, 41, 59, 0.95);
+    background: rgba(255, 255, 255, 0.96);
     backdrop-filter: blur(4px);
     border-radius: 10px;
     padding: 16px;
     display: flex;
     flex-direction: column;
     gap: 8px;
-    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.3);
+    box-shadow: 0px 4px 6px rgba(65, 36, 20, 0.09);
 }
 
 .overlay-name {
@@ -311,7 +301,7 @@
     font-size: 16px;
     line-height: 24px;
     letter-spacing: -0.31px;
-    color: #F1F5F9;
+    color: #272038;
 }
 
 .overlay-rating-row {
@@ -340,7 +330,7 @@
     font-weight: 400;
     font-size: 12px;
     line-height: 16px;
-    color: #94A3B8;
+    color: #665F70;
     margin-left: 2px;
 }
 
@@ -356,36 +346,34 @@
     font-size: 20px;
     line-height: 28px;
     letter-spacing: -0.45px;
-    color: #F59E0B;
+    color: #CC4719;
 }
 
-/* Кнопка корзины в оверлее */
 .overlay-cart-btn {
     width: 40px;
     height: 40px;
-    background: #F59E0B;
+    background: #CC4719;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 10px;
-    box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.3);
+    box-shadow: 0px 2px 4px rgba(65, 36, 20, 0.09);
     cursor: pointer;
     transition: background 0.2s ease;
     position: relative;
 }
 
 .overlay-cart-btn:hover {
-    background: #D97706;
+    background: #A63212;
 }
 
 .overlay-cart-icon {
     width: 20px;
     height: 20px;
-    filter: brightness(0);
+    filter: brightness(0) invert(1);
 }
 
-/* Top bar left */
 .top-bar-left {
     display: flex;
     align-items: center;
@@ -397,19 +385,18 @@
     align-items: center;
     gap: 8px;
     padding: 8px 16px;
-    background: #334155;
+    background: #F2E7DF;
     border-radius: 8px;
     cursor: pointer;
     font-size: 14px;
-    color: #F1F5F9;
+    color: #272038;
     border: none;
     transition: background 0.2s;
 }
 
 .filter-toggle-btn:hover {
-    background: #475569;
+    background: #E2D6CE;
 }
-/* ========== SEARCH BAR ========== */
 .search-bar {
     position: relative;
     display: flex;
@@ -432,44 +419,43 @@
     flex: 1;
     min-width: 0;
     height: 48px;
-    background: #1E293B;
-    border: 1px solid #334155;
+    background: #FFFFFF;
+    border: 1px solid #F2E7DF;
     border-radius: 10px;
     padding: 0 16px 0 44px;
     font-family: 'Inter', sans-serif;
     font-size: 15px;
-    color: #F1F5F9;
+    color: #272038;
     outline: none;
     transition: border-color 0.2s;
 }
 
 .search-input::placeholder {
-    color: #64748B;
+    color: #6B6572;
 }
 
 .search-input:focus {
-    border-color: #F59E0B;
+    border-color: #CC4719;
 }
 
 .search-btn {
     height: 48px;
     padding: 0 24px;
-    background: #F59E0B;
+    background: #CC4719;
     border: none;
     border-radius: 10px;
     font-family: 'Inter', sans-serif;
     font-weight: 600;
     font-size: 15px;
-    color: #0F172A;
+    color: #ffffff;
     cursor: pointer;
     transition: background 0.2s;
 }
 
 .search-btn:hover {
-    background: #D97706;
+    background: #A63212;
 }
 
-/* ========== CATALOG STATES ========== */
 .product-grid.is-loading {
     opacity: 0.5;
     pointer-events: none;
@@ -481,14 +467,13 @@
     padding: 48px 16px;
     text-align: center;
     font-size: 16px;
-    color: #94A3B8;
+    color: #665F70;
 }
 
 .price-input.is-invalid {
     border-color: #EF4444;
 }
 
-/* ========== PAGINATION ========== */
 .pagination {
     display: flex;
     justify-content: center;
@@ -505,8 +490,8 @@
     min-width: 40px;
     height: 40px;
     padding: 0 12px;
-    background: #1E293B;
-    border: 1px solid #334155;
+    background: #FFFFFF;
+    border: 1px solid #F2E7DF;
     border-radius: 8px;
     font-family: 'Inter', sans-serif;
     font-weight: 500;
@@ -517,13 +502,13 @@
 }
 
 .page-btn:hover:not(:disabled):not(.active) {
-    background: #334155;
+    background: #F2E7DF;
 }
 
 .page-btn.active {
-    background: #F59E0B;
-    border-color: #F59E0B;
-    color: #0F172A;
+    background: #CC4719;
+    border-color: #CC4719;
+    color: #ffffff;
     cursor: default;
 }
 
@@ -533,7 +518,7 @@
 }
 
 .page-ellipsis {
-    color: #64748B;
+    color: #6B6572;
     padding: 0 4px;
 }
 
@@ -543,12 +528,34 @@
     }
 }
 
-/* Скрытый оверлей карточки сдвинут вниз за её границы (translateY(100%)) и без этого
-   перехватывал клики по тому, что ниже, например по кнопкам пагинации */
 .product-overlay {
     pointer-events: none;
 }
 
 .product-card:hover .product-overlay {
     pointer-events: auto;
+}
+
+.pet-categories {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 0;
+}
+.pet-categories a {
+    padding: 8px 16px;
+    border-radius: 24px;
+    background: #fff;
+    border: 1px solid #E8D8CF;
+    font-weight: 600;
+    font-size: 14px;
+}
+.pet-categories a:hover, .pet-categories [aria-current] {
+    color: white;
+    background: #B73D17;
+    border-color: #B73D17;
+}
+@media (max-width: 620px) {
+    .pet-categories { gap: 5px; }
+    .pet-categories a { padding: 8px; font-size: 13px; }
 }
