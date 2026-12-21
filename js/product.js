@@ -2,7 +2,7 @@ const productId = Number(new URLSearchParams(window.location.search).get('id'));
 
 async function loadProduct() {
     if (!Number.isInteger(productId) || productId < 1) {
-        showProductMessage('Game not found');
+        showProductMessage('Product not found');
         return;
     }
 
@@ -11,7 +11,7 @@ async function loadProduct() {
         renderProductPage(product);
         loadRelatedProducts(product);
     } catch (err) {
-        showProductMessage(err.status === 404 ? 'Game not found' : `Could not load the game: ${err.userMessage}`);
+        showProductMessage(err.status === 404 ? 'Product not found' : `Could not load the product: ${err.userMessage}`);
     }
 }
 
@@ -22,13 +22,13 @@ function showProductMessage(text) {
 
 function renderProductPage(product) {
     const name = escapeHtml(product.title);
-    const category = escapeHtml(product.category || 'Games');
-    document.title = `KeyHub — ${product.title}`;
+    const category = product.category || 'Pet supplies';
+    document.title = `PawsStore — ${product.title}`;
     document.getElementById('breadcrumbProduct').textContent = product.title;
-    document.getElementById('breadcrumbCategory').textContent = product.category || 'Games';
+    document.getElementById('breadcrumbCategory').textContent = product.category || 'Pet supplies';
 
     document.getElementById('productInfo').innerHTML = `
-        <span class="product-category">${escapeHtml(product.platform || product.category || 'Games')}</span>
+        <span class="product-category">${escapeHtml(product.pet_type || product.category || 'Pet supplies')}</span>
         <h1 class="product-title">${name}</h1>
         <div class="product-rating-block">
             <div class="product-stars-large">${renderLargeStars(product.rating)}</div>
@@ -67,10 +67,10 @@ function renderProductPage(product) {
     }
 
     const specs = [
-        { label: 'Platform', value: product.platform || '—' },
+        { label: 'Pet', value: product.pet_type || '—' },
         { label: 'Category', value: category },
         { label: 'Rating', value: `${product.rating} / 5` },
-        { label: 'In Stock', value: product.stock_quantity > 0 ? `${product.stock_quantity} keys` : 'Out of stock' },
+        { label: 'In Stock', value: product.stock_quantity > 0 ? `${product.stock_quantity} units` : 'Out of stock' },
     ];
     document.getElementById('specsGrid').innerHTML = specs.map((spec) => `
         <div class="spec-card">
@@ -86,7 +86,7 @@ function renderProductPage(product) {
 }
 
 function renderSlider(product) {
-    const images = product.images.length ? product.images : ['https://placehold.co/600x600/1E293B/F59E0B?text=Game'];
+    const images = product.images.length ? product.images : ['https://placehold.co/600x600/1E293B/F59E0B?text=Product'];
     const totalSlides = images.length;
     let currentSlide = 0;
     const track = document.getElementById('sliderTrack');

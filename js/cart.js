@@ -46,7 +46,6 @@ async function addToCart(productId, quantity = 1, productName = 'item') {
     }
 }
 
-// ========== TOAST ==========
 function showToast(message, type = 'success') {
     const container = document.getElementById('toastContainer');
     if (!container) return;

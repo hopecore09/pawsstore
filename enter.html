@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KeyHub — Sign In</title>
+    <title>PawsStore — Sign In</title>
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     
-    <link rel="icon" type="image/svg+xml" href="assets/icons/game.svg">
+    <link rel="icon" type="image/svg+xml" href="assets/icons/paw.svg">
     
     <link rel="stylesheet" href="css/reset.css">
     <link rel="stylesheet" href="css/header.css">
@@ -19,21 +19,20 @@
 </head>
 <body>
 
-    <!-- ========== HEADER ========== -->
     <header class="header">
         <div class="header-inner">
             <a href="index.html" class="logo-link">
                 <div class="logo-icon-container">
-                    <img src="assets/icons/game.svg" alt="KeyHub" class="logo-paw-icon">
+                    <img src="assets/icons/paw.svg" alt="PawsStore" class="logo-paw-icon">
                 </div>
-                <span class="logo-text">KeyHub</span>
+                <span class="logo-text">PawsStore</span>
             </a>
 
             <nav class="nav">
                 <a href="index.html" class="nav-link">Shop</a>
-                <a href="#" class="nav-link">Categories</a>
-                <a href="#" class="nav-link">Deals</a>
-                <a href="#" class="nav-link">About</a>
+                <a href="index.html?category=Play" class="nav-link">Play</a>
+                <a href="index.html?category=Dining" class="nav-link">Dining</a>
+                <a href="index.html?category=Travel" class="nav-link">Travel</a>
             </nav>
 
             <div class="nav-icons">
@@ -61,20 +60,19 @@
     <div class="mobile-nav" id="mobileNav">
         <nav class="mobile-nav-links">
             <a href="index.html">Shop</a>
-            <a href="#">Categories</a>
-            <a href="#">Deals</a>
-            <a href="#">About</a>
+            <a href="index.html?category=Play">Play</a>
+            <a href="index.html?category=Dining">Dining</a>
+            <a href="index.html?category=Travel">Travel</a>
         </nav>
     </div>
 
-    <!-- ========== AUTH FORM ========== -->
     <main class="auth-page">
         <div class="auth-container">
             
             <div class="auth-card">
                 <div class="auth-header">
                     <h1 class="auth-title">Welcome Back</h1>
-                    <p class="auth-subtitle">Sign in to your KeyHub account</p>
+                    <p class="auth-subtitle">Sign in to your PawsStore account</p>
                 </div>
                 
                 <form class="auth-form" id="loginForm" novalidate>
@@ -100,15 +98,14 @@
         </div>
     </main>
 
-    <!-- ========== FOOTER ========== -->
     <footer class="footer">
         <div class="footer-top">
             <div class="footer-col">
                 <a href="index.html" class="footer-logo">
-                    <div class="footer-logo-icon"><img src="assets/icons/game.svg" alt="KeyHub" class="footer-paw-icon"></div>
-                    <span class="footer-logo-text">KeyHub</span>
+                    <div class="footer-logo-icon"><img src="assets/icons/paw.svg" alt="PawsStore" class="footer-paw-icon"></div>
+                    <span class="footer-logo-text">PawsStore</span>
                 </a>
-                <p class="footer-desc">Your trusted source for game keys and digital downloads.</p>
+                <p class="footer-desc">Everyday essentials for dogs and cats.</p>
             </div>
             <div class="footer-col">
                 <h3 class="footer-heading">Quick Links</h3>
@@ -132,7 +129,7 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <p class="copyright">© 2026 KeyHub. All rights reserved.</p>
+            <p class="copyright">© 2026 PawsStore. All rights reserved.</p>
             <div class="socials">
                 <a href="#" class="social-link"><img src="assets/icons/facebook.svg" alt="Facebook" class="social-svg-fb"></a>
                 <a href="#" class="social-link"><img src="assets/icons/twitter.svg" alt="Twitter" class="social-svg-tw"></a>

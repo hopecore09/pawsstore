@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KeyHub — Premium Pet Supplies</title>
+    <title>PawsStore — Premium Pet Supplies</title>
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <link rel="icon" type="image/svg+xml" href="assets/icons/game.svg">
+    <link rel="icon" type="image/svg+xml" href="assets/icons/paw.svg">
 
     <link rel="stylesheet" href="css/reset.css">
     <link rel="stylesheet" href="css/header.css">
@@ -23,21 +23,20 @@
 </head>
 <body>
 
-    <!-- ========== HEADER ========== -->
     <header class="header">
         <div class="header-inner">
             <a href="index.html" class="logo-link">
                 <div class="logo-icon-container">
-                    <img src="assets/icons/game.svg" alt="PawsStore" class="logo-paw-icon">
+                    <img src="assets/icons/paw.svg" alt="PawsStore" class="logo-paw-icon">
                 </div>
-                <span class="logo-text">KeyHub</span>
+                <span class="logo-text">PawsStore</span>
             </a>
 
             <nav class="nav">
                 <a href="index.html" class="nav-link">Shop</a>
-                <a href="#" class="nav-link">Categories</a>
-                <a href="#" class="nav-link">Deals</a>
-                <a href="#" class="nav-link">About</a>
+                <a href="index.html?category=Play" class="nav-link">Play</a>
+                <a href="index.html?category=Dining" class="nav-link">Dining</a>
+                <a href="index.html?category=Travel" class="nav-link">Travel</a>
             </nav>
 
             <div class="nav-icons">
@@ -65,25 +64,23 @@
     <div class="mobile-nav" id="mobileNav">
         <nav class="mobile-nav-links">
             <a href="index.html">Shop</a>
-            <a href="#">Categories</a>
-            <a href="#">Deals</a>
-            <a href="#">About</a>
+            <a href="index.html?category=Play">Play</a>
+            <a href="index.html?category=Dining">Dining</a>
+            <a href="index.html?category=Travel">Travel</a>
         </nav>
     </div>
 
-    <!-- ========== HERO BANNER ========== -->
     <section class="hero">
         <div class="hero-inner">
             <div class="hero-heading">
-                <h1 class="hero-title">Shop All Products</h1>
+                <h1 class="hero-title">For paws big and small</h1>
             </div>
             <div class="hero-subtitle">
-                <p>Discover the best products for your furry friends</p>
+                <p>Beds, bowls and toys for cats and dogs.</p>
             </div>
         </div>
     </section>
 
-    <!-- ========== MAIN CONTENT ========== -->
     <main class="page-wrapper">
         <div class="content-container">
             
@@ -146,9 +143,16 @@
             <div class="main-content">
                 <form class="search-bar" id="searchForm" role="search">
                     <img src="assets/icons/search.svg" alt="" class="search-bar-icon">
-                    <input type="search" class="search-input" id="searchInput" placeholder="Search games by title or description..." maxlength="100" aria-label="Search games">
+                    <input type="search" class="search-input" id="searchInput" placeholder="Search pet supplies" maxlength="100" aria-label="Search products">
                     <button type="submit" class="search-btn">Search</button>
                 </form>
+                <nav class="pet-categories" aria-label="Product categories">
+                    <a href="index.html" data-category="">All products</a>
+                    <a href="?category=Rest" data-category="Rest">Rest</a>
+                    <a href="?category=Play" data-category="Play">Play</a>
+                    <a href="?category=Dining" data-category="Dining">Dining</a>
+                    <a href="?category=Travel" data-category="Travel">Travel</a>
+                </nav>
                 <div class="top-bar">
                     <div class="top-bar-left">
                         <button class="filter-toggle-btn" id="filterToggleBtn">
@@ -184,15 +188,14 @@
         </div>
     </main>
 
-    <!-- ========== FOOTER ========== -->
     <footer class="footer">
         <div class="footer-top">
             <div class="footer-col">
                 <a href="index.html" class="footer-logo">
                     <div class="footer-logo-icon">
-                        <img src="assets/icons/game.svg" alt="PawsStore" class="footer-paw-icon">
+                        <img src="assets/icons/paw.svg" alt="PawsStore" class="footer-paw-icon">
                     </div>
-                    <span class="footer-logo-text">KeyHub</span>
+                    <span class="footer-logo-text">PawsStore</span>
                 </a>
                 <p class="footer-desc">Your trusted source for premium pet supplies and accessories.</p>
             </div>
@@ -226,7 +229,7 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <p class="copyright">© 2026 KeyHub. All rights reserved.</p>
+            <p class="copyright">© 2026 PawsStore. All rights reserved.</p>
             <div class="socials">
                 <a href="#" class="social-link" aria-label="Facebook">
                     <img src="assets/icons/facebook.svg" alt="Facebook" class="social-svg-fb">

@@ -1,8 +1,7 @@
-/* ========== AUTH PAGE ========== */
 .auth-page {
     width: 100%;
     min-height: 80vh;
-    background: #0F172A;
+    background: #FFF9F4;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -16,11 +15,11 @@
 }
 
 .auth-card {
-    background: #1E293B;
-    border: 1px solid #334155;
+    background: #FFFFFF;
+    border: 1px solid #F2E7DF;
     border-radius: 16px;
     padding: 40px;
-    box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.3);
+    box-shadow: 0px 10px 30px rgba(65, 36, 20, 0.09);
 }
 
 .auth-header {
@@ -33,7 +32,7 @@
     font-weight: 700;
     font-size: 28px;
     line-height: 36px;
-    color: #F1F5F9;
+    color: #272038;
     margin-bottom: 8px;
 }
 
@@ -42,7 +41,7 @@
     font-weight: 400;
     font-size: 14px;
     line-height: 20px;
-    color: #94A3B8;
+    color: #665F70;
 }
 
 .auth-form {
@@ -62,50 +61,50 @@
     font-weight: 500;
     font-size: 14px;
     line-height: 20px;
-    color: #F1F5F9;
+    color: #272038;
 }
 
 .form-input {
     width: 100%;
     height: 48px;
-    background: #0F172A;
-    border: 1px solid #334155;
+    background: #FFF9F4;
+    border: 1px solid #F2E7DF;
     border-radius: 10px;
     padding: 0 16px;
     font-family: 'Inter', sans-serif;
     font-weight: 400;
     font-size: 16px;
     line-height: 24px;
-    color: #F1F5F9;
+    color: #272038;
     outline: none;
     transition: border-color 0.2s;
 }
 
 .form-input::placeholder {
-    color: #64748B;
+    color: #6B6572;
 }
 
 .form-input:focus {
-    border-color: #F59E0B;
+    border-color: #CC4719;
 }
 
 .auth-btn {
     width: 100%;
     height: 52px;
-    background: #F59E0B;
+    background: #CC4719;
     border: none;
     border-radius: 10px;
     font-family: 'Inter', sans-serif;
     font-weight: 600;
     font-size: 16px;
-    color: #0F172A;
+    color: #ffffff;
     cursor: pointer;
     transition: background 0.2s;
     margin-top: 8px;
 }
 
 .auth-btn:hover {
-    background: #D97706;
+    background: #A63212;
 }
 
 .auth-footer {
@@ -113,18 +112,18 @@
     font-family: 'Inter', sans-serif;
     font-weight: 400;
     font-size: 14px;
-    color: #94A3B8;
+    color: #665F70;
     margin-top: 24px;
 }
 
 .auth-link {
-    color: #F59E0B;
+    color: #CC4719;
     font-weight: 500;
     transition: color 0.2s;
 }
 
 .auth-link:hover {
-    color: #FBBF24;
+    color: #DB415E;
 }
 .auth-error {
     padding: 12px 14px;
@@ -154,10 +153,10 @@
 
 .auth-btn-secondary {
     background: transparent;
-    border: 1px solid #475569;
+    border: 1px solid #E2D6CE;
     color: #E2E8F0;
 }
 
 .auth-btn-secondary:hover {
-    background: #334155;
+    background: #F2E7DF;
 }

@@ -1,7 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
     if (!document.getElementById('productGrid')) return;
 
-    // ===== RATING CHECKBOXES =====
     const ratingCheckboxes = document.querySelectorAll('.checkbox-input');
 
     ratingCheckboxes.forEach((checkbox) => {
@@ -13,7 +12,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // ===== PRICE INPUTS =====
     const minInput = document.querySelector('.price-field:first-of-type .price-input');
     const maxInput = document.querySelector('.price-field:last-of-type .price-input');
     if (!minInput || !maxInput) return;

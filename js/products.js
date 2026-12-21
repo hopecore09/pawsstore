@@ -20,6 +20,7 @@ function readStateFromUrl() {
         return value === null || value === '' || Number.isNaN(Number(value)) ? undefined : Number(value);
     };
 
+    catalogState.category = params.get('category') || '';
     catalogState.page = Math.max(1, number('page') || 1);
     catalogState.search = params.get('search') || '';
     catalogState.min_price = number('min_price');
@@ -74,7 +75,7 @@ async function loadProducts() {
     } catch (err) {
         if (requestId !== latestRequest) return;
         products = [];
-        grid.innerHTML = `<p class="catalog-message">Could not load games: ${escapeHtml(err.userMessage)}</p>`;
+        grid.innerHTML = `<p class="catalog-message">Could not load products: ${escapeHtml(err.userMessage)}</p>`;
         renderPagination(null);
         updateProductCount(null);
     } finally {
@@ -82,7 +83,6 @@ async function loadProducts() {
     }
 }
 
-// ========== RENDER STARS ==========
 function renderStars(rating) {
     let starsHTML = '';
     for (let i = 1; i <= 5; i++) {
@@ -123,19 +123,18 @@ function renderStars(rating) {
     return starsHTML;
 }
 
-// ========== RENDER PRODUCTS ==========
 function renderProducts() {
     const grid = document.getElementById('productGrid');
     if (!grid) return;
 
     if (products.length === 0) {
-        grid.innerHTML = '<p class="catalog-message">No games found. Try changing the search or filters.</p>';
+        grid.innerHTML = '<p class="catalog-message">No products found. Try changing the search or filters.</p>';
         return;
     }
 
     grid.innerHTML = products.map((product) => {
         const name = escapeHtml(product.title);
-        const image = escapeHtml(product.images[0] || 'https://placehold.co/300x370/1E293B/F59E0B?text=Game');
+        const image = escapeHtml(product.images[0] || 'https://placehold.co/300x370/1E293B/F59E0B?text=Product');
         return `
         <a href="product.html?id=${product.id}" class="product-card">
 
@@ -205,20 +204,21 @@ function renderPagination(meta) {
     `;
 }
 
-// ========== UPDATE PRODUCT COUNT ==========
 function updateProductCount(total) {
     const countEl = document.querySelector('.product-count');
     if (countEl) {
-        countEl.textContent = total === null ? '' : `${total} ${total === 1 ? 'game' : 'games'}`;
+        countEl.textContent = total === null ? '' : `${total} ${total === 1 ? 'product' : 'products'}`;
     }
 }
 
-// ========== INIT ==========
 document.addEventListener('DOMContentLoaded', () => {
     const grid = document.getElementById('productGrid');
     if (!grid) return;
 
     readStateFromUrl();
+    for (const link of document.querySelectorAll('[data-category]')) {
+        if (link.dataset.category === catalogState.category) link.setAttribute('aria-current', 'page');
+    }
 
     grid.addEventListener('click', (e) => {
         const button = e.target.closest('[data-add-to-cart]');

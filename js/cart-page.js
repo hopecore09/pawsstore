@@ -80,7 +80,7 @@ function renderCart(cart) {
     setCartBadge(cart.total_quantity);
 
     if (cart.items.length === 0) {
-        renderCartMessage('Your cart is empty', 'Discover amazing games and add them to your cart!', 'index.html', 'Start Shopping');
+        renderCartMessage('Your cart is empty', 'Find something special for your pet.', 'index.html', 'Start Shopping');
         return;
     }
 
@@ -108,7 +108,7 @@ function renderCart(cart) {
                 <div class="cart-item-info">
                     <a href="product.html?id=${p.id}" class="cart-item-name">${name}</a>
                     <p class="cart-item-category">${item.is_available
-                        ? escapeHtml(p.platform || p.category || 'Games')
+                        ? escapeHtml(p.pet_type || p.category || 'Pet supplies')
                         : '<span class="cart-item-unavailable">No longer available</span>'}</p>
                 </div>
                 <div class="cart-item-qty">

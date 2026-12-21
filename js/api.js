@@ -1,6 +1,6 @@
-const API_URL = window.KEYHUB_API_URL;
-const TOKEN_KEY = 'keyhub_token';
-const USER_KEY = 'keyhub_user';
+const API_URL = window.PAWSSTORE_API_URL;
+const TOKEN_KEY = 'pawsstore_token';
+const USER_KEY = 'pawsstore_user';
 
 class ApiError extends Error {
     constructor(status, message, details = []) {
